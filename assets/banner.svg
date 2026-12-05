@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="plain-memory 项目横幅">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="52%" stop-color="#111B33"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="78%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="18%" cy="85%" r="42%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5"/>
+
+  <!-- Left brand copy -->
+  <rect x="64" y="48" width="150" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <circle cx="82" cy="62" r="4.5" fill="#34D399"/>
+  <text x="95" y="67" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">v0.1.0 · MIT</text>
+
+  <text x="64" y="138" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5">plain-memory</text>
+  <rect x="64" y="154" width="132" height="4" rx="2" fill="url(#accent)"/>
+
+  <text x="64" y="194" fill="#E2E8F0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, sans-serif" font-size="21" font-weight="600">
+    面向 AI Agent 的本地优先、跨宿主长期记忆运行时
+  </text>
+  <text x="64" y="224" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14.5">
+    Markdown 唯一真实源 · SQLite 可重建索引 · 按需渐进披露 · 睡眠期自动整理
+  </text>
+
+  <!-- Feature pills -->
+  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="600">
+    <rect x="64" y="252" width="146" height="32" rx="8" fill="#064E3B" fill-opacity="0.55" stroke="#34D399" stroke-opacity="0.55"/>
+    <text x="137" y="273" text-anchor="middle" fill="#6EE7B7">Markdown 真实源</text>
+
+    <rect x="222" y="252" width="124" height="32" rx="8" fill="#0C4A6E" fill-opacity="0.55" stroke="#38BDF8" stroke-opacity="0.55"/>
+    <text x="284" y="273" text-anchor="middle" fill="#7DD3FC">零 API Key</text>
+
+    <rect x="358" y="252" width="148" height="32" rx="8" fill="#312E81" fill-opacity="0.55" stroke="#818CF8" stroke-opacity="0.55"/>
+    <text x="432" y="273" text-anchor="middle" fill="#C7D2FE">L0→L3 渐进检索</text>
+
+    <rect x="518" y="252" width="148" height="32" rx="8" fill="#451A03" fill-opacity="0.55" stroke="#F59E0B" stroke-opacity="0.55"/>
+    <text x="592" y="273" text-anchor="middle" fill="#FCD34D">独立睡眠期治理</text>
+  </g>
+
+  <!-- Right visual motif -->
+  <g transform="translate(808, 36)">
+    <rect x="108" y="10" width="224" height="148" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+    <text x="124" y="34" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">archive/sessions/*.jsonl</text>
+    <rect x="124" y="50" width="184" height="6" rx="3" fill="#1E293B"/>
+    <rect x="124" y="66" width="160" height="6" rx="3" fill="#1E293B"/>
+    <rect x="124" y="82" width="172" height="6" rx="3" fill="#1E293B"/>
+    <rect x="124" y="98" width="144" height="6" rx="3" fill="#1E293B"/>
+
+    <rect x="12" y="42" width="246" height="176" rx="14" fill="#111C35" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="12" y="42" width="246" height="32" rx="14" fill="#1E293B"/>
+    <rect x="12" y="60" width="246" height="14" fill="#1E293B"/>
+    <circle cx="30" cy="58" r="4.5" fill="#F87171"/>
+    <circle cx="45" cy="58" r="4.5" fill="#FBBF24"/>
+    <circle cx="60" cy="58" r="4.5" fill="#34D399"/>
+    <text x="78" y="62" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">decision/core.md</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+      <text x="28" y="96" fill="#64748B">---</text>
+      <text x="28" y="114" fill="#7DD3FC">type:<tspan fill="#E2E8F0"> decision</tspan></text>
+      <text x="28" y="132" fill="#7DD3FC">valid_from:<tspan fill="#6EE7B7"> 2026-04-01</tspan></text>
+      <text x="28" y="150" fill="#7DD3FC">weight:<tspan fill="#FCD34D"> 0.94</tspan></text>
+      <text x="28" y="168" fill="#64748B">---</text>
+      <text x="28" y="188" fill="#E2E8F0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12">Markdown 文件即真相，</text>
+      <text x="28" y="205" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">SQLite 仅作可重建缓存。</text>
+    </g>
+
+    <path d="M 258 158 C 288 158, 288 214, 288 214" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="4 4"/>
+    <rect x="148" y="214" width="194" height="46" rx="10" fill="#0F172A" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.3"/>
+    <circle cx="168" cy="237" r="6" fill="#34D399" fill-opacity="0.25" stroke="#34D399" stroke-width="1.5"/>
+    <text x="182" y="234" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">.index/FTS5 + RRF</text>
+    <text x="182" y="249" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">删库后秒级无损重建</text>
+  </g>
+</svg>

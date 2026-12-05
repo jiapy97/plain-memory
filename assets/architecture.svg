@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="plain-memory 系统技术架构图">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="660" rx="18" fill="url(#canvasBg)"/>
+  <rect x="1" y="1" width="1198" height="658" rx="17" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="40" y="44" fill="#F8FAFC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, sans-serif" font-size="22" font-weight="700">系统技术架构</text>
+  <text x="192" y="44" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-monospace, sans-serif" font-size="13">6 模块 Monorepo · Core 零运行时外部依赖 · 零内置 LLM Client</text>
+
+  <!-- LAYER 1: HOST AGENTS -->
+  <rect x="40" y="68" width="1120" height="92" rx="14" fill="#111C33" stroke="#1E3A5F" stroke-width="1.3"/>
+  <text x="60" y="92" fill="#7DD3FC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">宿主 Agent 层（多工具共享同一份本地记忆库）</text>
+
+  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+    <rect x="60" y="106" width="196" height="40" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.6"/>
+    <text x="158" y="131" fill="#E2E8F0">Claude Code</text>
+
+    <rect x="280" y="106" width="196" height="40" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.6"/>
+    <text x="378" y="131" fill="#E2E8F0">Codex CLI</text>
+
+    <rect x="500" y="106" width="196" height="40" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.6"/>
+    <text x="598" y="131" fill="#E2E8F0">Muse Code</text>
+
+    <rect x="720" y="106" width="196" height="40" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.6"/>
+    <text x="818" y="131" fill="#E2E8F0">Hermes Agent</text>
+
+    <rect x="940" y="106" width="200" height="40" rx="9" fill="#0F172A" stroke="#64748B" stroke-dasharray="4 3"/>
+    <text x="1040" y="131" fill="#CBD5E1">任意 Shell / MCP Agent</text>
+  </g>
+
+  <!-- Vertical connectors L1 -> L2 -->
+  <line x1="200" y1="160" x2="200" y2="192" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="470" y1="160" x2="470" y2="192" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="740" y1="160" x2="740" y2="192" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="1010" y1="160" x2="1010" y2="192" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
+
+  <!-- LAYER 2: INTERFACES & ADAPTERS -->
+  <rect x="40" y="196" width="1120" height="98" rx="14" fill="#131B2E" stroke="#312E81" stroke-width="1.3"/>
+  <text x="60" y="220" fill="#A5B4FC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">接入与交互层（CLI · 生命周期 Hook · MCP 协议 · 评测框架）</text>
+
+  <g>
+    <rect x="60" y="232" width="250" height="48" rx="9" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.6"/>
+    <text x="76" y="252" fill="#E0E7FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">packages/cli · mem</text>
+    <text x="76" y="270" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">检索 · 阅读 · 写入 · 睡眠整理</text>
+
+    <rect x="334" y="232" width="254" height="48" rx="9" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.6"/>
+    <text x="350" y="252" fill="#E0E7FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">packages/adapters · mem-hook</text>
+    <text x="350" y="270" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">一键安装 · 诊断 · 边界捕获 · Cron</text>
+
+    <rect x="612" y="232" width="254" height="48" rx="9" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.6"/>
+    <text x="628" y="252" fill="#E0E7FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">packages/mcp · mem-mcp</text>
+    <text x="628" y="270" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">Stdio JSON-RPC · 9 个核心工具</text>
+
+    <rect x="890" y="232" width="250" height="48" rx="9" fill="#0F172A" stroke="#6366F1" stroke-opacity="0.45"/>
+    <text x="906" y="252" fill="#E0E7FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">packages/harness · mem-exp</text>
+    <text x="906" y="270" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">回放评测 · 跨宿主互操作 · 裁判</text>
+  </g>
+
+  <!-- Vertical connectors L2 -> L3 -->
+  <line x1="360" y1="294" x2="360" y2="328" stroke="#34D399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="940" y1="294" x2="940" y2="328" stroke="#FBBF24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <!-- LAYER 3: CORE ENGINE + EXECUTOR -->
+  <rect x="40" y="332" width="730" height="140" rx="14" fill="#0D2024" stroke="#10B981" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="60" y="356" fill="#6EE7B7" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">核心引擎层 · packages/core（零外部依赖 · 无网络调用 · 无 LLM Client）</text>
+
+  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+    <rect x="60" y="370" width="218" height="86" rx="10" fill="#0B161C" stroke="#34D399" stroke-opacity="0.45"/>
+    <text x="74" y="392" fill="#A7F3D0" font-size="13" font-weight="700">单一写入管线</text>
+    <text x="74" y="412" fill="#CBD5E1" font-size="11.5">Schema 与字段强校验</text>
+    <text x="74" y="429" fill="#CBD5E1" font-size="11.5">内容哈希去重 + 并发文件锁</text>
+    <text x="74" y="446" fill="#94A3B8" font-size="11.5">原子落盘与增量重建索引</text>
+
+    <rect x="294" y="370" width="222" height="86" rx="10" fill="#0B161C" stroke="#34D399" stroke-opacity="0.45"/>
+    <text x="308" y="392" fill="#A7F3D0" font-size="13" font-weight="700">渐进式检索引擎</text>
+    <text x="308" y="412" fill="#CBD5E1" font-size="11.5">SQLite FTS5 BM25 + 中文分词</text>
+    <text x="308" y="429" fill="#CBD5E1" font-size="11.5">可选向量检索 + RRF 融合</text>
+    <text x="308" y="446" fill="#94A3B8" font-size="11.5">L0 路径 / L1 大纲 / L2 / L3 溯源</text>
+
+    <rect x="532" y="370" width="218" height="86" rx="10" fill="#0B161C" stroke="#34D399" stroke-opacity="0.45"/>
+    <text x="546" y="392" fill="#A7F3D0" font-size="13" font-weight="700">Manage 治理引擎</text>
+    <text x="546" y="412" fill="#CBD5E1" font-size="11.5">T0 确定性规则自动整理</text>
+    <text x="546" y="429" fill="#CBD5E1" font-size="11.5">T1 受限推理生成待审提案</text>
+    <text x="546" y="446" fill="#94A3B8" font-size="11.5">全程可逆 + 审计账本</text>
+  </g>
+
+  <!-- Executor box -->
+  <rect x="794" y="332" width="366" height="140" rx="14" fill="#23190B" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="814" y="356" fill="#FCD34D" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">推理借用层 · packages/executor</text>
+
+  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+    <rect x="814" y="370" width="326" height="38" rx="8" fill="#17120A" stroke="#F59E0B" stroke-opacity="0.45"/>
+    <text x="828" y="394" fill="#FDE68A" font-size="12" font-weight="600">默认：复用宿主 CLI（隔离 MCP 工具集，零 Key）</text>
+
+    <rect x="814" y="418" width="326" height="38" rx="8" fill="#17120A" stroke="#F59E0B" stroke-opacity="0.4"/>
+    <text x="828" y="442" fill="#CBD5E1" font-size="12">可选：显式配置自有端点（Vertex / OpenAI）</text>
+  </g>
+
+  <line x1="770" y1="402" x2="792" y2="402" stroke="#FBBF24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <!-- Vertical connectors L3 -> L4 -->
+  <line x1="340" y1="472" x2="340" y2="506" stroke="#34D399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="890" y1="472" x2="890" y2="506" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- LAYER 4: LOCAL STORE -->
+  <rect x="40" y="510" width="620" height="122" rx="14" fill="#0A1E1A" stroke="#34D399" stroke-width="1.5"/>
+  <text x="60" y="534" fill="#34D399" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">$PLAIN_MEMORY_STORE · 唯一真实源（纯文本，支持 Git 版本管理）</text>
+
+  <g>
+    <rect x="60" y="548" width="132" height="66" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="72" y="570" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">MEMORY.md</text>
+    <text x="72" y="588" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">常驻 L0 根索引</text>
+    <text x="72" y="604" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">会话启动注入</text>
+
+    <rect x="204" y="548" width="166" height="66" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="216" y="570" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">&lt;type&gt;/&lt;group&gt;/</text>
+    <text x="216" y="588" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">YAML Frontmatter</text>
+    <text x="216" y="604" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">+ Markdown 正文</text>
+
+    <rect x="382" y="548" width="128" height="66" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="394" y="570" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">archive/</text>
+    <text x="394" y="588" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">只追加原始会话</text>
+    <text x="394" y="604" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">蒸馏证据溯源</text>
+
+    <rect x="522" y="548" width="120" height="66" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="534" y="570" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">schemas/</text>
+    <text x="534" y="588" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">config.toml</text>
+    <text x="534" y="604" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">dream-reports</text>
+  </g>
+
+  <!-- Cache & State -->
+  <rect x="684" y="510" width="476" height="122" rx="14" fill="#0F1A2E" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.5"/>
+  <text x="704" y="534" fill="#7DD3FC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">可重建索引缓存与运行时状态</text>
+
+  <g>
+    <rect x="704" y="548" width="218" height="66" rx="8" fill="#0B1120" stroke="#38BDF8" stroke-opacity="0.45" stroke-dasharray="4 3"/>
+    <text x="718" y="570" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">.index/ (随时可删)</text>
+    <text x="718" y="588" fill="#CBD5E1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">SQLite FTS5 + 向量 + 访问日志</text>
+    <text x="718" y="604" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">rm -rf .index &amp;&amp; mem rebuild</text>
+
+    <rect x="936" y="548" width="204" height="66" rx="8" fill="#0B1120" stroke="#334155"/>
+    <text x="950" y="570" fill="#C7D2FE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">.state/ (运行状态)</text>
+    <text x="950" y="588" fill="#CBD5E1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">持久化 Write Jobs 与租约</text>
+    <text x="950" y="604" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">蒸馏水位线与并发锁</text>
+  </g>
+</svg>

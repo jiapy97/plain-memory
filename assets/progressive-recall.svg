@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-label="渐进式披露检索链路">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="430" rx="18" fill="url(#bg3)"/>
+  <rect x="1" y="1" width="1198" height="428" rx="17" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="40" y="44" fill="#F8FAFC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, sans-serif" font-size="22" font-weight="700">渐进式披露检索链路</text>
+  <text x="276" y="44" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13">先返回路径与摘要，再按任务复杂度逐层深入，杜绝上下文噪音</text>
+
+  <!-- Rung 1: L0 -->
+  <g transform="translate(40, 74)">
+    <rect width="256" height="218" rx="14" fill="#0B1F22" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="16" y="16" width="84" height="24" rx="6" fill="#064E3B"/>
+    <text x="58" y="33" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">L0 · 路径</text>
+    <text x="240" y="33" text-anchor="end" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">~10 tokens/条</text>
+
+    <text x="16" y="68" fill="#F8FAFC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="700">索引行与排序列表</text>
+    <text x="16" y="90" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12">返回一行摘要、文件路径、</text>
+    <text x="16" y="108" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12">命中锚点与综合相关度得分。</text>
+
+    <rect x="16" y="128" width="224" height="44" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="26" y="146" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">mem recall "query"</text>
+    <text x="26" y="163" fill="#64748B" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">+ 常驻 MEMORY.md 根索引</text>
+
+    <rect x="16" y="188" width="224" height="8" rx="4" fill="#1E293B"/>
+    <rect x="16" y="188" width="38" height="8" rx="4" fill="#34D399"/>
+    <text x="16" y="210" fill="#6EE7B7" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">极低开销 · 快速定位候选</text>
+  </g>
+
+  <line x1="296" y1="183" x2="326" y2="183" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Rung 2: L1 -->
+  <g transform="translate(328, 74)">
+    <rect width="256" height="218" rx="14" fill="#0C1B2E" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="16" y="16" width="84" height="24" rx="6" fill="#0C4A6E"/>
+    <text x="58" y="33" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">L1 · 大纲</text>
+    <text x="240" y="33" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">~60 tokens</text>
+
+    <text x="16" y="68" fill="#F8FAFC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="700">摘要与章节大纲</text>
+    <text x="16" y="90" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12">读取时实时提取标题结构，</text>
+    <text x="16" y="108" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12">长文档无需全文展开即可筛选。</text>
+
+    <rect x="16" y="128" width="224" height="44" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="26" y="146" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">mem read &lt;name&gt;</text>
+    <text x="26" y="163" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">--level abstract | outline</text>
+
+    <rect x="16" y="188" width="224" height="8" rx="4" fill="#1E293B"/>
+    <rect x="16" y="188" width="86" height="8" rx="4" fill="#38BDF8"/>
+    <text x="16" y="210" fill="#7DD3FC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">低成本确认内容相关性</text>
+  </g>
+
+  <line x1="584" y1="183" x2="614" y2="183" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Rung 3: L2 -->
+  <g transform="translate(616, 74)">
+    <rect width="256" height="218" rx="14" fill="#171734" stroke="#818CF8" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="16" y="16" width="84" height="24" rx="6" fill="#312E81"/>
+    <text x="58" y="33" text-anchor="middle" fill="#C7D2FE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">L2 · 全文</text>
+    <text x="240" y="33" text-anchor="end" fill="#A5B4FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">~300 tokens</text>
+
+    <text x="16" y="68" fill="#F8FAFC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="700">完整 Markdown 记忆</text>
+    <text x="16" y="90" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12">包含完整正文、关联 links、</text>
+    <text x="16" y="108" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12">有效期区间与来源指针。</text>
+
+    <rect x="16" y="128" width="224" height="44" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="26" y="146" fill="#C7D2FE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">mem read &lt;name&gt;</text>
+    <text x="26" y="163" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">or mem context "query"</text>
+
+    <rect x="16" y="188" width="224" height="8" rx="4" fill="#1E293B"/>
+    <rect x="16" y="188" width="152" height="8" rx="4" fill="#818CF8"/>
+    <text x="16" y="210" fill="#C7D2FE" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">核心命中默认展开层级</text>
+  </g>
+
+  <line x1="872" y1="183" x2="902" y2="183" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Rung 4: L3 -->
+  <g transform="translate(904, 74)">
+    <rect width="256" height="218" rx="14" fill="#23190C" stroke="#F59E0B" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="16" y="16" width="84" height="24" rx="6" fill="#451A03"/>
+    <text x="58" y="33" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">L3 · 溯源</text>
+    <text x="240" y="33" text-anchor="end" fill="#FBBF24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600">按需核验</text>
+
+    <text x="16" y="68" fill="#F8FAFC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="700">原始对话证据溯源</text>
+    <text x="16" y="90" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12">仅打开该记忆引用的原始轮次，</text>
+    <text x="16" y="108" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12">核对蒸馏结论是否准确无误。</text>
+
+    <rect x="16" y="128" width="224" height="44" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="26" y="146" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">mem trace &lt;name&gt;</text>
+    <text x="26" y="163" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">--pointer sessions/id#a-b</text>
+
+    <rect x="16" y="188" width="224" height="8" rx="4" fill="#1E293B"/>
+    <rect x="16" y="188" width="224" height="8" rx="4" fill="#F59E0B"/>
+    <text x="16" y="210" fill="#FCD34D" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5">直达原始上下文审计取证</text>
+  </g>
+
+  <!-- Bottom Bar -->
+  <rect x="40" y="316" width="1120" height="86" rx="12" fill="#111C33" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="60" y="340" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">三轨兜底读路径 · 读操作零模型调用 · 全程离线毫秒级响应</text>
+
+  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5">
+    <circle cx="70" cy="370" r="5" fill="#34D399"/>
+    <text x="84" y="374" fill="#E2E8F0"><tspan font-weight="700" fill="#6EE7B7">轨道 1 · 常驻注入：</tspan>SessionStart 注入 MEMORY.md</text>
+
+    <circle cx="436" cy="370" r="5" fill="#38BDF8"/>
+    <text x="450" y="374" fill="#E2E8F0"><tspan font-weight="700" fill="#7DD3FC">轨道 2 · 本地排序：</tspan>FTS5 BM25 + 可选向量 RRF + CJK</text>
+
+    <circle cx="868" cy="370" r="5" fill="#A78BFA"/>
+    <text x="882" y="374" fill="#E2E8F0"><tspan font-weight="700" fill="#C7D2FE">轨道 3 · 纯文件系统：</tspan>ls / grep / links 邻域</text>
+  </g>
+</svg>

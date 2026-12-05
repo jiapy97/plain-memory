@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="边界自动写入与睡眠期整理生命周期">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <marker id="aCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="aAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="520" rx="18" fill="url(#bg4)"/>
+  <rect x="1" y="1" width="1198" height="518" rx="17" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="40" y="44" fill="#F8FAFC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, sans-serif" font-size="22" font-weight="700">自动写入与睡眠期整理生命周期</text>
+  <text x="382" y="44" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13">会话边界无感捕获 · 持久化队列防丢 · 独立分权睡眠治理</text>
+
+  <!-- TRACK A: WRITE PIPELINE -->
+  <rect x="40" y="70" width="1120" height="190" rx="14" fill="#0D192B" stroke="#1E3A5F" stroke-width="1.4"/>
+  <text x="60" y="96" fill="#7DD3FC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">1. 边界自动写入链路（由系统保障覆盖率，绝不阻塞主对话）</text>
+
+  <!-- Step 1 -->
+  <rect x="60" y="114" width="192" height="122" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.6"/>
+  <text x="74" y="138" fill="#7DD3FC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">会话边界触发</text>
+  <text x="74" y="160" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Stop / SessionEnd</text>
+  <text x="74" y="178" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">/ PreCompact Hook</text>
+  <text x="74" y="204" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">mem-hook 异步触发</text>
+  <text x="74" y="221" fill="#64748B" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">零阻塞主任务</text>
+
+  <line x1="252" y1="175" x2="278" y2="175" stroke="#38BDF8" stroke-width="2" marker-end="url(#aCyan)"/>
+
+  <!-- Step 2 -->
+  <rect x="280" y="114" width="192" height="122" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.6"/>
+  <text x="294" y="138" fill="#7DD3FC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">先脱敏后归档</text>
+  <text x="294" y="160" fill="#CBD5E1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">完整追加原始会话至</text>
+  <text x="294" y="178" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">archive/sessions/</text>
+  <text x="294" y="204" fill="#6EE7B7" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">凭据自动脱敏</text>
+  <text x="294" y="221" fill="#64748B" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">蒸馏漏提也不会丢失</text>
+
+  <line x1="472" y1="175" x2="498" y2="175" stroke="#38BDF8" stroke-width="2" marker-end="url(#aCyan)"/>
+
+  <!-- Step 3 -->
+  <rect x="500" y="114" width="192" height="122" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.6"/>
+  <text x="514" y="138" fill="#7DD3FC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">持久化任务队列</text>
+  <text x="514" y="160" fill="#CBD5E1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">Write Job 入队执行，</text>
+  <text x="514" y="178" fill="#CBD5E1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">支持租约心跳与退避重试</text>
+  <text x="514" y="204" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">进程崩溃可自动恢复</text>
+  <text x="514" y="221" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">mem jobs list/retry</text>
+
+  <line x1="692" y1="175" x2="718" y2="175" stroke="#38BDF8" stroke-width="2" marker-end="url(#aCyan)"/>
+
+  <!-- Step 4 -->
+  <rect x="720" y="114" width="204" height="122" rx="10" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.7"/>
+  <text x="734" y="138" fill="#C7D2FE" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">隔离蒸馏推理</text>
+  <text x="734" y="160" fill="#CBD5E1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">宿主 CLI 在隔离环境运行，</text>
+  <text x="734" y="178" fill="#CBD5E1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">仅开放 3 个受限 MCP 工具：</text>
+  <text x="734" y="204" fill="#A5B4FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">recall · read ·</text>
+  <text x="734" y="220" fill="#A5B4FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">submit_operations</text>
+
+  <line x1="924" y1="175" x2="950" y2="175" stroke="#34D399" stroke-width="2" marker-end="url(#aGreen)"/>
+
+  <!-- Step 5 -->
+  <rect x="952" y="114" width="188" height="122" rx="10" fill="#0A1E1A" stroke="#34D399" stroke-width="1.4"/>
+  <text x="966" y="138" fill="#6EE7B7" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">单一写入管线</text>
+  <text x="966" y="160" fill="#CBD5E1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">校验 → 哈希去重 →</text>
+  <text x="966" y="178" fill="#CBD5E1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">写 .md → 增量更新索引</text>
+  <text x="966" y="204" fill="#34D399" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">成功后推进水位线</text>
+  <text x="966" y="221" fill="#64748B" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">失败自动保留待重试</text>
+
+  <!-- Connector Track 1 -> Track 2 -->
+  <path d="M 1046 236 L 1046 266 L 156 266 L 156 290" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#aAmber)"/>
+  <rect x="448" y="255" width="304" height="22" rx="6" fill="#0B1120" stroke="#451A03"/>
+  <text x="600" y="270" text-anchor="middle" fill="#FCD34D" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">达到会话数量或时间阈值时自动触发</text>
+
+  <!-- TRACK B: SLEEP-TIME MANAGE -->
+  <rect x="40" y="294" width="1120" height="196" rx="14" fill="#1D160B" stroke="#92400E" stroke-opacity="0.8" stroke-width="1.4"/>
+  <text x="60" y="320" fill="#FCD34D" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">2. 独立睡眠期整理（Dreaming · 分权治理 · 全程可逆可审计）</text>
+
+  <!-- Step M1 -->
+  <rect x="60" y="338" width="214" height="132" rx="10" fill="#0F172A" stroke="#F59E0B" stroke-opacity="0.6"/>
+  <text x="74" y="362" fill="#FCD34D" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">唤醒与认领锁</text>
+  <text x="74" y="384" fill="#CBD5E1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">支持写入后 Auto-Dream、</text>
+  <text x="74" y="402" fill="#CBD5E1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">用户级 Cron 定时唤醒，</text>
+  <text x="74" y="420" fill="#CBD5E1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">或手动执行 mem sleep。</text>
+  <text x="74" y="448" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">跨宿主单实例租约互斥</text>
+
+  <line x1="274" y1="404" x2="304" y2="404" stroke="#FBBF24" stroke-width="2" marker-end="url(#aAmber)"/>
+
+  <!-- Step M2: T0 -->
+  <rect x="306" y="338" width="234" height="132" rx="10" fill="#0B1F1B" stroke="#34D399" stroke-opacity="0.65"/>
+  <rect x="320" y="350" width="98" height="22" rx="5" fill="#064E3B"/>
+  <text x="369" y="365" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">T0 · 确定规则</text>
+  <text x="320" y="394" fill="#E2E8F0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">无模型自动化整理</text>
+  <text x="320" y="414" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">批量结算访问权重、维护</text>
+  <text x="320" y="432" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">日期链接结构与精确去重。</text>
+  <text x="320" y="454" fill="#34D399" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">确定性强 · 安全自动生效</text>
+
+  <line x1="540" y1="404" x2="570" y2="404" stroke="#FBBF24" stroke-width="2" marker-end="url(#aAmber)"/>
+
+  <!-- Step M3: T1 -->
+  <rect x="572" y="338" width="254" height="132" rx="10" fill="#171734" stroke="#818CF8" stroke-opacity="0.7"/>
+  <rect x="586" y="350" width="98" height="22" rx="5" fill="#312E81"/>
+  <text x="635" y="365" text-anchor="middle" fill="#C7D2FE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">T1 · 受限推理</text>
+  <text x="586" y="394" fill="#E2E8F0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">语义合并与价值遗忘</text>
+  <text x="586" y="414" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">提出合并、取代或失效提案，</text>
+  <text x="586" y="432" fill="#94A3B8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">防记忆投毒与误删污染。</text>
+  <text x="586" y="454" fill="#A5B4FC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11">单次变更限额 · 哈希防冲突</text>
+
+  <line x1="826" y1="404" x2="856" y2="404" stroke="#FBBF24" stroke-width="2" marker-end="url(#aAmber)"/>
+
+  <!-- Step M4: Human Gate & Audit -->
+  <rect x="858" y="338" width="282" height="132" rx="10" fill="#0F172A" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="874" y="362" fill="#FCD34D" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">人工审批门控与审计</text>
+  <text x="874" y="386" fill="#E2E8F0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">• 自动产出 dream-reports/ 与决策账本</text>
+  <text x="874" y="406" fill="#E2E8F0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">• 无人值守绝不物理删除任何文件</text>
+  <text x="874" y="426" fill="#E2E8F0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5">• Supersede 保留完整历史版本链</text>
+  <text x="874" y="452" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">mem proposals → mem decide --accept</text>
+</svg>
